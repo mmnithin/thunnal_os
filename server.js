@@ -17,23 +17,41 @@ app.use(passport.initialize());
 require("./config/passport")(passport);
 
 app.get("/", (req, res) => {
-  res.send("API running with Passport JWT");
+    res.send("API running with Passport JWT");
 });
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const storeRoutes = require("./routes/storeRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const subCategoryRoutes = require("./routes/subCategoryRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const fabricRoutes = require("./routes/fabricRoutes");
+const measurementRoutes = require(
+  "./routes/measurementRoutes"
+);
+
 
 app.use("/api/auth", authRoutes);
 app.use(
-  "/api/users",
-  passport.authenticate("jwt", { session: false }),
-  userRoutes
+    "/api/users",
+    passport.authenticate("jwt", { session: false }),
+    userRoutes
 );
 app.use("/api/stores", storeRoutes);
+app.use("/uploads", express.static("uploads"));
+app.use("/api/categories", categoryRoutes);
+app.use("/api/subcategories", subCategoryRoutes);
+app.use("/api/customers",customerRoutes);
+app.use("/api/fabrics",fabricRoutes);
+app.use(
+  "/api/measurements",
+  measurementRoutes
+);
+
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

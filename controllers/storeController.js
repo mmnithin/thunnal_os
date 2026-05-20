@@ -3,9 +3,19 @@ const Store = require("../models/Store");
 // Create Store
 const createStore = async (req, res) => {
   try {
-    const store = await Store.create(req.body);
+    const store = await Store.create({
+      name: req.body.name,
+      location: req.body.location,
+      address: req.body.address,
+      phone: req.body.phone,
+
+      image: req.file
+        ? `/uploads/stores/${req.file.filename}`
+        : null,
+    });
 
     res.status(201).json(store);
+
   } catch (error) {
     res.status(500).json({
       message: error.message,

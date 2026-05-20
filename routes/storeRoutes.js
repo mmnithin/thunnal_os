@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const passport = require("passport");
+const upload = require("../middleware/uploadStoreImage");
 
 const authorize = require("../middleware/authorize");
 
@@ -18,6 +19,7 @@ router.post(
   "/",
   passport.authenticate("jwt", { session: false }),
   authorize("Super_Admin"),
+  upload.single("image"),
   createStore
 );
 

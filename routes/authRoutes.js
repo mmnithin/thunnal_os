@@ -6,7 +6,13 @@ const {
   loginUser,
 } = require("../controllers/authController");
 
-router.post("/register", registerUser);
+const upload = require("../middleware/uploadUserImage");
+
+router.post(
+  "/register",
+  upload.single("profileImage"),
+  registerUser
+);
 router.post("/login", loginUser);
 
 module.exports = router;
