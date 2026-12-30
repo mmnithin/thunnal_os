@@ -10,6 +10,7 @@ const {
   getCategoryById,
   updateCategory,
   deleteCategory,
+  getCategoryWithSubCategories,
 } = require("../controllers/categoryController");
 
 // CREATE CATEGORY
@@ -72,6 +73,17 @@ router.delete(
     "Merchandiser"
   ),
   deleteCategory
+);
+
+// GET CATEGORIES WITH SUBCATEGORIES
+router.get(
+  "/store/all",
+
+  passport.authenticate("jwt", {
+    session: false,
+  }),
+
+  getCategoryWithSubCategories
 );
 
 module.exports = router;

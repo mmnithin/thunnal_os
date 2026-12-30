@@ -16,7 +16,6 @@ const customerSchema = new mongoose.Schema(
     phone_number: {
       type: String,
       required: true,
-      unique: true,
       trim: true,
     },
 
@@ -61,6 +60,45 @@ const customerSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+/**
+ * UNIQUE CUSTOMER
+ * PER STORE
+ */
+
+customerSchema.index(
+  {
+    phone_number: 1,
+    store: 1,
+  },
+  {
+    unique: true,
+  }
+);
+
+/**
+ * SEARCH INDEXES
+ */
+
+customerSchema.index({
+  first_name: 1,
+});
+
+customerSchema.index({
+  last_name: 1,
+});
+
+customerSchema.index({
+  email: 1,
+});
+
+customerSchema.index({
+  phone_number: 1,
+});
+
+customerSchema.index({
+  createdAt: -1,
+});
 
 module.exports = mongoose.model(
   "Customer",

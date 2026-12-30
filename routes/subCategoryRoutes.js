@@ -5,6 +5,7 @@ const passport = require("passport");
 const authorize = require("../middleware/authorize");
 
 const SubCategory = require("../models/SubCategory");
+const { createSubCategory, getSubCategoriesByCategory } = require("../controllers/categoryController");
 
 // CREATE SUBCATEGORY
 router.post(
@@ -18,21 +19,7 @@ router.post(
     "Merchandiser",
     "Fashion Designer"
   ),
-  async (req, res) => {
-    try {
-      const subCategory = await SubCategory.create({
-        ...req.body,
-        createdBy: req.user._id,
-        store: req.user.store,
-      });
-
-      res.status(201).json(subCategory);
-    } catch (error) {
-      res.status(500).json({
-        message: error.message,
-      });
-    }
-  }
+  createSubCategory
 );
 
 // GET ALL SUBCATEGORIES
@@ -56,6 +43,23 @@ router.get(
       });
     }
   }
+);
+
+router.get(
+  "/category/:categoryId",
+
+  passport.authenticate("jwt", {
+    session: false,
+  }),
+
+  authorize(
+    "Super Admin",
+    "Admin",
+    "Merchandiser",
+    "Boutique Staff"
+  ),
+
+  getSubCategoriesByCategory
 );
 
 module.exports = router;

@@ -24,6 +24,47 @@ const subCategorySchema = new mongoose.Schema(
         type: String,
       },
     ],
+    icon: {
+      type: String,
+      default: "",
+    },
+
+    icon_meta: {
+      file_name: {
+        type: String,
+        default: "",
+      },
+
+      original_name: {
+        type: String,
+        default: "",
+      },
+
+      mime_type: {
+        type: String,
+        default: "",
+      },
+
+      size: {
+        type: Number,
+        default: 0,
+      },
+
+      width: {
+        type: Number,
+        default: 0,
+      },
+
+      height: {
+        type: Number,
+        default: 0,
+      },
+
+      uploaded_at: {
+        type: Date,
+        default: Date.now,
+      },
+    },
 
     isActive: {
       type: Boolean,
