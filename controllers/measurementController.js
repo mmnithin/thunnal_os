@@ -13,7 +13,10 @@ const createMeasurement = async (
       category,
       subcategory,
       profile_name,
+      wearer_relation,
+      target_group,
       measurements,
+      entered_unit,
       notes,
       isDefault,
     } = req.body;
@@ -24,7 +27,13 @@ const createMeasurement = async (
         category,
         subcategory,
         profile_name,
+        wearer_relation:
+          wearer_relation || "Self",
+        target_group:
+          target_group || null,
         measurements,
+        entered_unit:
+          entered_unit || "in",
         notes,
         isDefault,
         createdBy: req.user._id,
@@ -45,10 +54,32 @@ const getMeasurements = async (
   res
 ) => {
   try {
+    const filter = {
+      isActive: true,
+    };
+
+    if (req.query.customer) {
+      filter.customer =
+        req.query.customer;
+    }
+
+    if (req.query.category) {
+      filter.category =
+        req.query.category;
+    }
+
+    if (req.query.subcategory) {
+      filter.subcategory =
+        req.query.subcategory;
+    }
+
+    // When looking up a global customer's profiles, include profiles from all stores
+    if (!req.query.customer && req.user?.store) {
+      filter.store = req.user.store;
+    }
+
     const measurements =
-      await Measurement.find({
-        isActive: true,
-      })
+      await Measurement.find(filter)
         .populate(
           "customer",
           "first_name last_name phone_number"
@@ -61,7 +92,12 @@ const getMeasurements = async (
           "subcategory",
           "subcategory_name"
         )
+        .populate(
+          "store",
+          "name location"
+        )
         .sort({
+          isDefault: -1,
           createdAt: -1,
         });
 

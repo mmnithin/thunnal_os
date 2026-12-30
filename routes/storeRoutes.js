@@ -11,6 +11,8 @@ const {
   getStores,
   getStoreById,
   updateStore,
+  getMyStoreSettings,
+  updateMyStoreSettings,
   deleteStore,
 } = require("../controllers/storeController");
 
@@ -30,6 +32,20 @@ router.get(
   getStores
 );
 
+// Logged-in user's store settings (KEEP ABOVE /:storeId)
+router.get(
+  "/my/settings",
+  passport.authenticate("jwt", { session: false }),
+  getMyStoreSettings
+);
+
+router.put(
+  "/my/settings",
+  passport.authenticate("jwt", { session: false }),
+  authorize("Admin"),
+  updateMyStoreSettings
+);
+
 // Get single store
 router.get(
   "/:storeId",
@@ -41,7 +57,7 @@ router.get(
 router.put(
   "/:storeId",
   passport.authenticate("jwt", { session: false }),
-  authorize("Super_Admin", "Merchandiser"),
+  authorize("Super_Admin"),
   updateStore
 );
 

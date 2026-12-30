@@ -32,6 +32,23 @@ const storeSchema = new mongoose.Schema(
             type: Boolean,
             default: true,
         },
+
+        settings: {
+            extra_parameter_roles: {
+                type: [String],
+                enum: [
+                    "Admin",
+                    "Boutique_Staff",
+                    "Tailor",
+                    "Fashion_Designer",
+                ],
+                default: ["Admin", "Boutique_Staff"],
+            },
+            enable_fashion_designer: {
+                type: Boolean,
+                default: false,
+            },
+        },
     },
     { timestamps: true }
 );

@@ -12,6 +12,8 @@ const {
   createCustomer,
   getCustomers,
   getCustomerById,
+  getCustomerDirectory,
+  getCustomerProfile,
   updateCustomer,
   deleteCustomer,
   searchCustomers,
@@ -31,10 +33,9 @@ router.post(
   }),
 
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Boutique Staff"
+    "Boutique_Staff"
   ),
 
   createCustomer
@@ -53,10 +54,9 @@ router.get(
   }),
 
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Boutique Staff"
+    "Boutique_Staff"
   ),
 
   searchCustomers
@@ -74,6 +74,39 @@ router.get(
   }),
 
   getCustomers
+);
+
+/**
+ * CUSTOMER DIRECTORY (global paginated + aggregated stats)
+ * KEEP ABOVE /:id
+ */
+
+router.get(
+  "/directory",
+
+  passport.authenticate("jwt", {
+    session: false,
+  }),
+
+  authorize("Super_Admin", "Admin", "Boutique_Staff"),
+
+  getCustomerDirectory
+);
+
+/**
+ * FULL CUSTOMER PROFILE (contact + orders + saved measurements)
+ */
+
+router.get(
+  "/:id/profile",
+
+  passport.authenticate("jwt", {
+    session: false,
+  }),
+
+  authorize("Super_Admin", "Admin", "Boutique_Staff"),
+
+  getCustomerProfile
 );
 
 /**
@@ -102,10 +135,9 @@ router.put(
   }),
 
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Boutique Staff"
+    "Boutique_Staff"
   ),
 
   updateCustomer
@@ -123,7 +155,7 @@ router.delete(
   }),
 
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin"
   ),
 

@@ -23,7 +23,6 @@ const customerSchema = new mongoose.Schema(
       type: String,
       lowercase: true,
       trim: true,
-      sparse: true,
     },
 
     location: {
@@ -63,13 +62,12 @@ const customerSchema = new mongoose.Schema(
 
 /**
  * UNIQUE CUSTOMER
- * PER STORE
+ * GLOBALLY BY PHONE NUMBER
  */
 
 customerSchema.index(
   {
     phone_number: 1,
-    store: 1,
   },
   {
     unique: true,
@@ -88,13 +86,14 @@ customerSchema.index({
   last_name: 1,
 });
 
-customerSchema.index({
-  email: 1,
-});
-
-customerSchema.index({
-  phone_number: 1,
-});
+customerSchema.index(
+  {
+    email: 1,
+  },
+  {
+    sparse: true,
+  }
+);
 
 customerSchema.index({
   createdAt: -1,

@@ -24,11 +24,10 @@ router.post(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Boutique Staff",
-    "Fashion Designer"
+    "Boutique_Staff",
+    "Fashion_Designer"
   ),
   createMeasurement
 );
@@ -58,10 +57,10 @@ router.put(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Boutique Staff"
+    "Boutique_Staff",
+    "Fashion_Designer"
   ),
   updateMeasurement
 );
@@ -73,8 +72,8 @@ router.delete(
     session: false,
   }),
   authorize(
-    "Super Admin",
-    "Merchandiser"
+    "Super_Admin",
+    "Admin"
   ),
   deleteMeasurement
 );

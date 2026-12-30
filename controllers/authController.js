@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const Store = require("../models/Store");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -34,6 +35,18 @@ const registerUser = async (req, res) => {
             });
         }
 
+        if (role === "Fashion_Designer" && store) {
+            const storeDoc = await Store.findById(store).select(
+                "settings.enable_fashion_designer"
+            );
+            if (!storeDoc?.settings?.enable_fashion_designer) {
+                return res.status(400).json({
+                    message:
+                        "Fashion Designer role is not enabled for this store",
+                });
+            }
+        }
+
         // hash password
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
@@ -44,7 +57,7 @@ const registerUser = async (req, res) => {
             email,
             phone,
             password: hashedPassword,
-            role: role || "Boutique Staff",
+            role: role || "Boutique_Staff",
             store: store || null,
             profileImage: req.file
                 ? `/uploads/users/${req.file.filename}`
@@ -104,6 +117,18 @@ const loginUser = async (req, res) => {
             });
         }
 
+        if (user.role === "Fashion_Designer" && user.store) {
+            const storeDoc = await Store.findById(user.store).select(
+                "settings.enable_fashion_designer"
+            );
+            if (!storeDoc?.settings?.enable_fashion_designer) {
+                return res.status(403).json({
+                    message:
+                        "Fashion Designer role is not enabled for this store. Please contact your store Admin.",
+                });
+            }
+        }
+
         // JWT payload (IMPORTANT UPDATE)
         const payload = {
             id: user._id,
@@ -126,6 +151,11 @@ const loginUser = async (req, res) => {
                 store: user.store,
                 isActive: user.isActive,
                 profileImage: user.profileImage,
+                preferences: {
+                    theme: user.preferences?.theme || "light",
+                    measurement_unit: user.preferences?.measurement_unit || "in",
+                    language: user.preferences?.language || "en",
+                },
             },
         });
 

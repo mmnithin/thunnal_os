@@ -29,14 +29,28 @@ const stitchingJobSchema =
         type: String,
         enum: [
           "Pending",
+          "Design Pending",
+          "Design Approved",
           "Cutting",
           "Stitching",
+          "Handwork",
           "Finishing",
           "Quality Check",
           "Ready",
-          "Delivered"
+          "Delivered",
+          "On Hold",
         ],
         default: "Pending",
+      },
+
+      sub_status: {
+        type: String,
+        default: "",
+      },
+
+      hold_reason: {
+        type: String,
+        default: "",
       },
 
       priority: {

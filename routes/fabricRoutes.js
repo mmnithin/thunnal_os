@@ -24,10 +24,9 @@ router.post(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Boutique Staff"
+    "Boutique_Staff"
   ),
   createFabric
 );
@@ -57,9 +56,9 @@ router.put(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser"
+    "Fashion_Designer"
   ),
   updateFabric
 );
@@ -71,8 +70,8 @@ router.delete(
     session: false,
   }),
   authorize(
-    "Super Admin",
-    "Merchandiser"
+    "Super_Admin",
+    "Admin"
   ),
   deleteFabric
 );

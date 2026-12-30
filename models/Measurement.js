@@ -26,10 +26,28 @@ const measurementSchema = new mongoose.Schema(
       trim: true,
     },
 
+    wearer_relation: {
+      type: String,
+      trim: true,
+      default: "Self",
+    },
+
+    target_group: {
+      type: String,
+      enum: ["Men", "Women", "Kids", null],
+      default: null,
+    },
+
     measurements: {
       type: Map,
       of: mongoose.Schema.Types.Mixed,
       default: {},
+    },
+
+    entered_unit: {
+      type: String,
+      enum: ["in", "cm"],
+      default: "in",
     },
 
     notes: {
@@ -60,6 +78,10 @@ const measurementSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+measurementSchema.index({ customer: 1, category: 1, isActive: 1 });
+measurementSchema.index({ customer: 1, isDefault: -1, createdAt: -1 });
+measurementSchema.index({ store: 1, isActive: 1 });
 
 module.exports = mongoose.model(
   "Measurement",

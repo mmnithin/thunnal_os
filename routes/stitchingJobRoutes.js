@@ -20,9 +20,9 @@ router.post(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser"
+    "Boutique_Staff"
   ),
   createStitchingJob
 );

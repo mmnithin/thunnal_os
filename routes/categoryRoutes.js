@@ -20,10 +20,9 @@ router.post(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Fashion Designer"
+    "Fashion_Designer"
   ),
   createCategory
 );
@@ -53,10 +52,9 @@ router.put(
     session: false,
   }),
   authorize(
-    "Super Admin",
+    "Super_Admin",
     "Admin",
-    "Merchandiser",
-    "Fashion Designer"
+    "Fashion_Designer"
   ),
   updateCategory
 );
@@ -68,9 +66,8 @@ router.delete(
     session: false,
   }),
   authorize(
-    "Super Admin",
-    "Admin",
-    "Merchandiser"
+    "Super_Admin",
+    "Admin"
   ),
   deleteCategory
 );

@@ -38,12 +38,11 @@ const userSchema = new mongoose.Schema(
         role: {
             type: String,
             enum: [
-                "Fashion_Designer",
-                "Admin",
-                "Merchandiser",
-                "Tailor",
-                "Boutique_Staff",
                 "Super_Admin",
+                "Admin",
+                "Boutique_Staff",
+                "Tailor",
+                "Fashion_Designer",
             ],
             default: "Boutique_Staff",
         },
@@ -57,6 +56,24 @@ const userSchema = new mongoose.Schema(
         isActive: {
             type: Boolean,
             default: true,
+        },
+
+        preferences: {
+            theme: {
+                type: String,
+                enum: ["light", "dark"],
+                default: "light",
+            },
+            measurement_unit: {
+                type: String,
+                enum: ["in", "cm"],
+                default: "in",
+            },
+            language: {
+                type: String,
+                enum: ["en", "ml"],
+                default: "en",
+            },
         },
 
         resetPasswordToken: {
